@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mundo Espejo Salta| Configurador Láser Negro</title>
+ <style>
+        :root { --accent: #ffc107; --bg: #050505; --card: #151515; --whatsapp: #25d366; }
+        body { background: var(--bg); color: #eee; font-family: 'Segoe UI', sans-serif; margin: 0; padding-bottom: 50px; text-align: center; }
+        
+        /* HEADER */
+        .header-site { padding: 30px; background: linear-gradient(180deg, #111, #000); border-bottom: 2px solid #333; }
+        .header-site h1 { margin: 5px 0 0; color: var(--accent); font-size: 1.6rem; letter-spacing: 2px; }
+
+        /* CONTROLES */
+        .controles { margin: 20px auto; max-width: 1100px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; background: var(--card); padding: 20px; border-radius: 15px; border: 1px solid #333; }
+        .control-group { text-align: left; }
+        label { font-size: 9px; text-transform: uppercase; color: #888; font-weight: bold; display: block; margin-bottom: 3px; }
+        select, input { width: 100%; padding: 8px; border-radius: 5px; background: #222; color: white; border: 1px solid #444; font-size: 12px; box-sizing: border-box; }
+
+        /* VISOR CAPAS */
+        .visor-container { height: 400px; display: flex; align-items: center; justify-content: center; position: relative; }
+        #visor { width: 320px; height: 320px; position: relative; transition: all 0.4s ease; display: flex; align-items: center; justify-content: center; border-radius: 50%; overflow: hidden; }
+        #fondoEspejo { position: absolute; inset: 0; background: #999; z-index: 1; pointer-events: none; }
+        #imagenProducto { width: 140px; z-index: 2; pointer-events: none; filter: brightness(0); opacity: 0.8; position: absolute; }
+.logo-mundo {
+    width: 80px;  /* Ajustá el tamaño si es muy grande */
+    height: 80px;
+    fill: #FFD700; /* Color Oro Real */
+    filter: drop-shadow(0 0 10px #FFD700) drop-shadow(0 0 20px #FFA500);
+    margin: 0 auto 15px;
+    display: block;
+    animation: pulsoDorado 2.5s infinite ease-in-out;
+}
+
+@keyframes pulsoDorado {
+    0% { transform: scale(1); filter: drop-shadow(0 0 10px #FFD700); }
+    50% { transform: scale(1.1); filter: drop-shadow(0 0 25px #FFDF00) brightness(1.3); }
+    100% { transform: scale(1); filter: drop-shadow(0 0 10px #FFD700); }
+}
+
+        #textoIniciales { position: absolute; bottom: 60px; font-size: 26px; font-weight: 900; color: #000; z-index: 3; pointer-events: none; }
+        #capaGrabadoBorde { position: absolute; inset: 15px; z-index: 4; pointer-events: none; border-radius: inherit; }
+        
+        /* PIZARRA SIEMPRE ARRIBA */
+        #pizarra { position: absolute; inset: 0; z-index: 10; cursor: crosshair; touch-action: none; }
+
+        /* BOTONES */
+        .btn-pedido { background: var(--whatsapp); color: black; font-weight: bold; padding: 15px 30px; border: none; border-radius: 50px; cursor: pointer; margin: 10px; font-size: 14px; text-decoration: none; display: inline-block; }
+        .btn-secundario { background: #444; color: white; padding: 15px 25px; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; margin: 10px; }
+
+        /* GALERIA */
+        .galeria-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+        .galeria-item { background: #111; border-radius: 10px; padding-bottom: 10px; border: 1px solid #333; overflow: hidden; }
+        .galeria-item img { width: 100%; height: 200px; object-fit: cover; cursor: zoom-in; }
+
+        /* MODAL */
+        #miModal { display:none; position:fixed; z-index:10000; inset:0; background:rgba(0,0,0,0.9); align-items:center; justify-content:center; cursor:pointer; }
+    </style>
+</head>
+<body>
+
+<div class="header-site">
+    <!-- LOGO DE MUNDO DORADO REFORZADO -->
+    <svg class="logo-mundo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+    </svg>
+    <h1>MUNDO ESPEJO SALTA</h1>
+</div>
+
+
+<div class="controles">
+    <div class="control-group">
+        <label>Producto</label>
+        <select id="producto"><option value="espejo">Espejo</option><option value="escudo">Escudo</option></select>
+    </div>
+    <div class="control-group" id="divForma">
+        <label>Forma</label>
+        <select id="forma"><option value="redondo">Redondo</option><option value="cuadrado">Cuadrado</option>   <option value="irregular">Orgánico</option>
+    <option value="especial">-- DISEÑO ESPECIAL 🎨 --</option></select>
+    </div>
+    <div class="control-group" id="divEquipo" style="display:none;">
+        <label>Club</label>
+        <select id="equipo"><option value="boca">Boca</option><option value="river">River</option><option value="centralnorte">Central Norte</option></select>
+    </div>
+<div class="control-group">
+    <label>Dimensiones (cm)</label>
+    <select id="tamanoPreset">
+        <option value="40x40">40 x 40 cm</option>
+        <option value="60x60" selected>60 x 60 cm</option>
+        <option value="80x80">80 x 80 cm</option>
+        <option value="50x70">50 x 70 cm (Rectangular)</option>
+        <option value="60x100">60 x 100 cm (Cuerpo Entero)</option>
+        <option value="custom">-- Medida Especial --</option>
+    </select>
+</div>
+
+<div id="divCustomTamano" class="control-group" style="display:none; grid-column: span 2;">
+    <label>Ancho x Alto Manual</label>
+    <div style="display:flex; gap:5px;">
+        <input type="number" id="anchoManual" placeholder="Ancho">
+        <input type="number" id="altoManual" placeholder="Alto">
+    </div>
+</div>
+    <div class="control-group"><label>Borde</label><select id="grabadoBorde"><option value="none">Sin Borde</option><option value="solid">Línea</option><option value="dotted">Puntos</option></select>
+</div>
+    <div class="control-group"><label>LED</label><select id="colorLed"><option value="none">Sin LED</option><option value="white">Blanco</option><option value="gold">Cálido</option><option value="custom">Color 🎨</option></select></div>
+<div class="control-group">
+    <label>Sistema de Encendido</label>
+    <select id="sistema">
+        <option value="Touch">Botón Touch (En el vidrio)</option>
+        <option value="Control">Control Remoto</option>
+    </select>
+</div>
+    <div class="control-group" id="divCustom" style="display:none;"><label>Color LED</label><input type="color" id="pickerColor" value="#ffc107"></div>
+    <div class="control-group"><label>Iniciales</label><input type="text" id="inputIniciales" maxlength="3" placeholder="ABC"></div>
+    <div class="control-group"><label>Grosor Lápiz</label><input type="range" id="grosorLapiz" min="1" max="15" value="3"></div>
+    <div class="control-group"><label>Acción</label><button onclick="limpiarPizarra()" style="background:#cc0000; color:white; border:none; padding:8px; border-radius:5px; cursor:pointer; width:100%;">Borrar Dibujo</button></div>
+</div>
+
+<div class="visor-container">
+    <div id="visor">
+        <div id="fondoEspejo"></div>
+        <img id="imagenProducto" src="">
+        <div id="textoIniciales"></div>
+        <div id="capaGrabadoBorde"></div>
+        <canvas id="pizarra" width="320" height="320"></canvas>
+    </div>
+</div>
+
+<div style="margin-top: 20px;">
+    <button class="btn-pedido" onclick="enviarPedido()">PRESUPUESTO WHATSAPP</button>
+    <button class="btn-secundario" id="btnDescargar">GUARDAR DISEÑO 📥</button>
+</div>
+
+<h2 style="color:var(--accent); margin-top:50px;">Galería de Trabajos</h2>
+<div class="galeria-grid" id="galeriaContenedor">
+    <div class="galeria-item"><img src="foto1.jpg" class="img-zoom"><p>Grabados LED</p></div>
+    <div class="galeria-item"><img src="ESPEJO.jpg" class="img-zoom"><p>Diseños Especiales</p></div>
+</div>
+
+<div style="margin: 40px auto; padding: 25px; background: #111; border: 1px solid #333; border-radius: 15px; max-width: 350px;">
+    <h3 style="margin:0;">Mundo Espejo Salta</h3>
+    <a href="https://www.instagram.com/mundoespejos.ok" target="_blank" style="background:linear-gradient(45deg, #f09433, #dc2743, #bc1888); color:white; padding:10px 20px; border-radius:50px; text-decoration:none; font-weight:bold; display:inline-block; margin-top:10px;">SEGUINOS EN INSTAGRAM 📸</a>
+</div>
+
+<div id="miModal" onclick="this.style.display='none'">
+    <img id="imgGrande" src="" style="max-width:90%; border:2px solid var(--accent); border-radius:10px;">
+</div>
+
+<!-- WHATSAPP FLOTANTE -->
+<a href="3875420994" target="_blank" style="position:fixed; bottom:20px; right:20px; background:var(--whatsapp); width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:30px; text-decoration:none; z-index:10001; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">📲</a>
+
+<script>
+    const visor = document.getElementById("visor"), fondo = document.getElementById("fondoEspejo"),
+          img = document.getElementById("imagenProducto"), txtIni = document.getElementById("textoIniciales"),
+          capaBorde = document.getElementById("capaGrabadoBorde"), canvas = document.getElementById("pizarra"),
+          ctx = canvas.getContext("2d"), selProd = document.getElementById("producto"),
+          selFor = document.getElementById("forma"), selEq = document.getElementById("equipo"),
+          selLed = document.getElementById("colorLed"), picker = document.getElementById("pickerColor"),
+          selBorde = document.getElementById("grabadoBorde"), inputIni = document.getElementById("inputIniciales"),
+          grosorLapiz = document.getElementById("grosorLapiz");
+
+    // DIBUJO
+    let dibujando = false;
+    const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+    };
+    const start = (e) => { dibujando = true; ctx.beginPath(); const p = getPos(e); ctx.moveTo(p.x, p.y); };
+    const move = (e) => { 
+        if (!dibujando) return; 
+        if(e.touches) e.preventDefault(); 
+        const p = getPos(e); 
+        ctx.lineWidth = grosorLapiz.value; ctx.lineCap = "round"; ctx.strokeStyle = "#000";
+        ctx.lineTo(p.x, p.y); ctx.stroke();
+    };
+    canvas.addEventListener("mousedown", start); canvas.addEventListener("mousemove", move); window.addEventListener("mouseup", () => dibujando = false);
+    canvas.addEventListener("touchstart", (e)=>{e.preventDefault(); start(e);}, {passive:false});
+    canvas.addEventListener("touchmove", (e)=>{e.preventDefault(); move(e);}, {passive:false});
+
+    function limpiarPizarra() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+
+    // ACTUALIZAR VISUAL
+    function actualizar() {
+         // 1. Textos e Interfaz Básica
+        txtIni.innerText = inputIni.value;
+        let cLed = selLed.value === "custom" ? picker.value : selLed.value;
+        document.getElementById("divCustom").style.display = (selLed.value === "custom") ? "block" : "none";
+        
+        // 2. Efectos de Luz LED y Bordes Negros
+        visor.style.boxShadow = cLed !== "none" ? `0 0 30px ${cLed}, inset 0 0 10px ${cLed}` : "none";
+        capaBorde.style.border = selBorde.value !== "none" ? `4px ${selBorde.value} #000` : "none";
+
+        // 3. Reset de Formas (Para que no se mezclen)
+        visor.style.clipPath = "none";
+        visor.style.width = "320px";
+        visor.style.borderRadius = "0";
+
+        // 4. Lógica de Producto: Escudos
+        if (selProd.value === "escudo") {
+            document.getElementById("divEquipo").style.display = "block"; 
+            document.getElementById("divForma").style.display = "none";
+            visor.style.borderRadius = "10px 10px 120px 120px";
+            
+            // Cambiar imagen según equipo
+            const eq = configEquipos[selEq.value];
+            img.src = eq.img; 
+            fondo.style.background = eq.bg;
+
+        } else { 
+const tamanoPreset = document.getElementById("tamanoPreset");
+const divManual = document.getElementById("divCustomTamano");
+
+function actualizarMedidas() {
+    let ancho, alto;
+
+    if (tamanoPreset.value === "custom") {
+        divManual.style.display = "block";
+        ancho = document.getElementById("anchoManual").value || 60;
+        alto = document.getElementById("altoManual").value || 60;
+    } else {
+        divManual.style.display = "none";
+        [ancho, alto] = tamanoPreset.value.split('x');
+    }
+
+    // Ajustamos el visor proporcionalmente (Base 320px)
+    const ratio = alto / ancho;
+    visor.style.width = "320px";
+    visor.style.height = (320 * ratio) + "px";
+    
+    // Ajustamos el canvas de dibujo al nuevo tamaño
+    canvas.width = 320;
+    canvas.height = 320 * ratio;
+}
+            // 5. Lógica de Producto: Espejos Decorativos
+            document.getElementById("divEquipo").style.display = "none"; 
+            document.getElementById("divForma").style.display = "block";
+            img.src = ""; // Quitamos el logo en espejos comunes
+            fondo.style.background = "#999"; 
+
+            if (selFor.value === "redondo") {
+                visor.style.borderRadius = "50%";
+            } 
+            else if (selFor.value === "rectangular") {
+                visor.style.width = "420px";
+                visor.style.borderRadius = "15px";
+            } 
+            else if (selFor.value === "cuadrado") {
+                visor.style.borderRadius = "15px";
+            } 
+            else if (selFor.value === "irregular") {
+                visor.style.borderRadius = "60% 40% 30% 70% / 60% 30% 70% 40%";
+            } 
+            else if (selFor.value === "especial") {
+                // FORMA ESPECIAL: Corte Diamante/Hexágono
+                visor.style.clipPath = "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)";
+            }
+        }
+        
+        // Ajustamos la capa de grabado al borde del visor
+        capaBorde.style.borderRadius = visor.style.borderRadius;
+    }
+    function enviarPedido() {
+        const msj = `Hola! Quiero presupuesto para un ${selProd.value} ${selFor.value} con iniciales ${inputIni.value}`;
+        window.open(`3875420994?text=${encodeURIComponent(msj)}`, '_blank');
+    }
+const medidaFinal = tamanoPreset.value === "custom" 
+    ? `${document.getElementById("anchoManual").value}x${document.getElementById("altoManual").value} cm`
+    : tamanoPreset.options[tamanoPreset.selectedIndex].text;
+    // LIGHTBOX GALERIA
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('img-zoom')) {
+            document.getElementById("imgGrande").src = e.target.src;
+            document.getElementById("miModal").style.display = "flex";
+        }
+    });
+
+    [selProd, selFor, selEq, selLed, picker, selBorde, inputIni].forEach(el => el.addEventListener("input", actualizar));
+    actualizar();
+</script>
+</body>
+</html>
